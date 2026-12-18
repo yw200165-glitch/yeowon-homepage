@@ -119,6 +119,11 @@
   .contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
   .contact h2{margin:0}
   .contact p{margin:8px 0 0;color:#5A4810}
+  .contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .contact .contact-addr{margin:0;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .copy{font:inherit;font-size:14px;font-weight:700;background:transparent;border:0;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .copy:hover{background:rgba(255,255,255,.5)}
+  .copy-msg{font-size:14px;font-weight:500;color:#5A4810}
 
   footer{padding:36px 0 48px;font-size:14px;color:var(--ink-soft)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -237,7 +242,10 @@
         <h2>함께 써 보고 의견을 주세요</h2>
         <p>우리집 냉장고는 MVP 단계입니다. 서비스 제휴나 사용 후기는 언제든 환영합니다.</p>
       </div>
-      <a class="btn" href="mailto:yeowon0817@yeowon0817.shop">이메일로 문의하기</a>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:yeowon0817@yeowon0817.shop">이메일로 문의하기</a>
+        <p class="contact-addr"><span>yeowon0817@yeowon0817.shop</span> <button type="button" class="copy" data-copy="yeowon0817@yeowon0817.shop">주소 복사</button> <span class="copy-msg" role="status" aria-live="polite"></span></p>
+      </div>
     </div>
   </section>
 </main>
@@ -248,6 +256,11 @@
     <span>yeowon0817.shop</span>
   </div>
 </footer>
+
+<script>
+function copyFallback(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='absolute';a.style.left='-9999px';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy'),m=b.parentNode.querySelector('.copy-msg');function done(ok){m.textContent=ok?'주소를 복사했습니다':'복사하지 못했습니다. 주소를 직접 선택해 복사해 주세요'}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(copyFallback(t))})}else{done(copyFallback(t))}})});
+</script>
 
 </body>
 </html>
